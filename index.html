@@ -314,9 +314,11 @@ function frame(now){
   car.rotation.y=reduce?0:Math.sin(cur*1.1)*.06;   // body turns a few degrees so reflections glide across the panels
   const s=sample(cur),mob=W<820,asp=W/H,drift=reduce?0:Math.sin(now/4200)*.03;
   camera.position.set(s.pos[0]+drift,s.pos[1]+drift*.5,s.pos[2]); camera.lookAt(s.t[0],s.t[1],s.t[2]);
-  const fitAspect=mob?lerp(1.4,1.6,sm(Math.min(1,cur))):1.6;
+  const hero=sm(Math.min(1,cur));
+  const fitAspect=mob?lerp(1.32,1.6,hero):1.6;
+  const offsetX=mob?lerp(.12,0,hero)*W:-s.sx*W;
   let fov=s.f; if(asp<fitAspect){const fh=2*Math.atan(Math.tan(s.f*Math.PI/360)*fitAspect);fov=Math.max(s.f,2*Math.atan(Math.tan(fh/2)/asp)*180/Math.PI)}
-  camera.fov=fov; camera.setViewOffset(W,H,-(mob?0:s.sx)*W,-(mob?-.2:s.sy)*H,W,H); camera.updateProjectionMatrix();
+  camera.fov=fov; camera.setViewOffset(W,H,offsetX,-(mob?-.2:s.sy)*H,W,H); camera.updateProjectionMatrix();
   paint.color.lerp(ptc,reduce?1:1-Math.exp(-dt*4)); glass.opacity=lerp(.4,.1,s.g); cabin.intensity=2.4*s.g;
   const k=Math.min(1,cur*1.5); mark.style.opacity=1-k; mark.style.transform='translateY('+(-cur*80)+'px)';
   const a=Math.round(cur);
